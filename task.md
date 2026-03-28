@@ -1,0 +1,35 @@
+# EduStream Tasks
+
+- [x] Project Initialization <!-- id: 0 -->
+  - [x] Initialize Vite React-TS project <!-- id: 1 -->
+  - [x] Install dependencies (react-router-dom, @tanstack/react-query, @tanstack/react-virtual, recharts, lucide-react) <!-- id: 2 -->
+  - [x] Set up file structure (`src/features/`, `src/services/`, `src/components/`, `src/assets/`) <!-- id: 3 -->
+- [x] API Integrations & Services <!-- id: 4 -->
+  - [x] Set up generic API client <!-- id: 5 -->
+  - [x] Implement Student Data service (randomuser.me) <!-- id: 6 -->
+  - [x] Implement Teacher Directory service (jsonplaceholder) <!-- id: 7 -->
+  - [x] Implement Demographics service (restcountries) <!-- id: 8 -->
+  - [x] Implement mock News API & Library API <!-- id: 9 -->
+  - [x] Implement mock Holidays API <!-- id: 10 -->
+- [x] Core UI Layout & Routing <!-- id: 11 -->
+  - [x] Create base Sidebar and Top Navigation <!-- id: 12 -->
+  - [x] Setup React Router configuration <!-- id: 13 -->
+  - [x] Add loading & error boundaries <!-- id: 14 -->
+- [x] Feature: Dashboard Overview <!-- id: 15 -->
+  - [x] Implement Key Metrics Cards (Enrollment, Avg Attendance, Faculty, Countries) <!-- id: 16 -->
+  - [x] Implement Attendance formula (weighted) <!-- id: 17 -->
+- [x] Feature: Student Directory <!-- id: 18 -->
+  - [x] Build virtualized list/table for 10k+ scalability <!-- id: 19 -->
+  - [x] Implement Search & Filter logic <!-- id: 20 -->
+- [ ] Feature: Teacher Directory <!-- id: 21 -->
+  - [ ] Render grid of teachers with avatars <!-- id: 22 -->
+- [ ] Feature: Analytics & Demographics <!-- id: 23 -->
+  - [ ] Build Grade Distribution Chart (Recharts) <!-- id: 24 -->
+  - [ ] Render Demographics chips (Flags + Currency) <!-- id: 25 -->
+- [ ] Feature: Widgets <!-- id: 26 -->
+  - [ ] Recent News Feed widget <!-- id: 27 -->
+  - [ ] Upcoming Holidays Widget <!-- id: 28 -->
+  - [ ] Library Status Widget <!-- id: 29 -->
+- [ ] Polish & Optimization <!-- id: 30 -->
+  - [ ] Add Vanilla CSS premium styling (animations, glassmorphism) <!-- id: 31 -->
+  - [ ] Verify responsive design and performance <!-- id: 32 -->
