@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchNews } from '../../services/mockServices';
+import { fetchNews } from '../../services/newsService';
+import { queryKeys } from '../../lib/queryKeys';
 import { Newspaper, ExternalLink } from 'lucide-react';
 
 export const NewsWidget = () => {
-  const { data: news, isLoading } = useQuery({ queryKey: ['news'], queryFn: fetchNews });
+  const { data: news, isLoading, isError } = useQuery({ queryKey: queryKeys.news, queryFn: fetchNews });
 
   return (
     <div className="card">
@@ -13,6 +14,8 @@ export const NewsWidget = () => {
       </h3>
       {isLoading ? (
         <div className="skeleton" style={{ height: '150px' }} />
+      ) : isError ? (
+        <p style={{ color: 'var(--danger)', fontSize: '0.9rem' }}>News feed unavailable.</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {news?.map(item => (

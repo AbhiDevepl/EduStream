@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchHolidays } from '../../services/mockServices';
+import { fetchHolidays } from '../../services/holidaysService';
+import { queryKeys } from '../../lib/queryKeys';
 import { Calendar } from 'lucide-react';
 
 export const HolidaysWidget = () => {
-  const { data: holidays, isLoading } = useQuery({ queryKey: ['holidays'], queryFn: fetchHolidays });
+  const { data: holidays, isLoading, isError } = useQuery({ queryKey: queryKeys.holidays, queryFn: fetchHolidays });
 
   return (
     <div className="card">
@@ -13,6 +14,8 @@ export const HolidaysWidget = () => {
       </h3>
       {isLoading ? (
         <div className="skeleton" style={{ height: '100px' }} />
+      ) : isError ? (
+        <p style={{ color: 'var(--danger)', fontSize: '0.9rem' }}>Calendar data unavailable.</p>
       ) : (
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {holidays?.map(holiday => (

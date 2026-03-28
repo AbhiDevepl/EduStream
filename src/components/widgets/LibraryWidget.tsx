@@ -1,9 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchLibraryStatus } from '../../services/mockServices';
+import { fetchLibraryBooks } from '../../services/libraryService';
+import { queryKeys } from '../../lib/queryKeys';
 import { Library, CheckCircle, XCircle } from 'lucide-react';
 
 export const LibraryWidget = () => {
-  const { data: books, isLoading } = useQuery({ queryKey: ['library'], queryFn: fetchLibraryStatus });
+  const { data: books, isLoading, isError } = useQuery({
+    queryKey: queryKeys.library('education textbooks', 8),
+    queryFn: () => fetchLibraryBooks('education textbooks', 8),
+  });
 
   return (
     <div className="card">
@@ -13,6 +17,8 @@ export const LibraryWidget = () => {
       </h3>
       {isLoading ? (
         <div className="skeleton" style={{ height: '120px' }} />
+      ) : isError ? (
+        <p style={{ color: 'var(--danger)', fontSize: '0.9rem' }}>Library catalog unavailable.</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {books?.map(book => (

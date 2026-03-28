@@ -1,16 +1,27 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, BookOpen, BarChart3, Settings } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Users,
+  BookOpen,
+  GraduationCap,
+  BarChart3,
+  Newspaper,
+  Calendar,
+  Globe,
+  Library,
+  Settings,
+} from 'lucide-react';
 
 const Sidebar = () => {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="logo">
-          <BookOpen className="logo-icon" size={28} />
+          <GraduationCap className="logo-icon" size={28} />
           <h2>EduStream</h2>
         </div>
       </div>
-      
+
       <nav className="sidebar-nav">
         <ul>
           <li>
@@ -37,11 +48,35 @@ const Sidebar = () => {
               <span>Analytics</span>
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/library" className={({ isActive }) => (isActive ? 'nav-item active' : 'nav-item')}>
+              <Library size={20} />
+              <span>Library</span>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/news" className={({ isActive }) => (isActive ? 'nav-item active' : 'nav-item')}>
+              <Newspaper size={20} />
+              <span>News</span>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/calendar" className={({ isActive }) => (isActive ? 'nav-item active' : 'nav-item')}>
+              <Calendar size={20} />
+              <span>Calendar</span>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/demographics" className={({ isActive }) => (isActive ? 'nav-item active' : 'nav-item')}>
+              <Globe size={20} />
+              <span>Demographics</span>
+            </NavLink>
+          </li>
         </ul>
       </nav>
 
       <div className="sidebar-footer">
-        <button className="nav-item">
+        <button type="button" className="nav-item">
           <Settings size={20} />
           <span>Settings</span>
         </button>

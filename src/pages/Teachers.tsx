@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchTeachers } from '../services/teacherService';
+import { queryKeys } from '../lib/queryKeys';
+import { ErrorState } from '../components/ui/StateMessage';
 import { Mail, BookOpen } from 'lucide-react';
 
 const Teachers = () => {
-  const { data: teachers, isLoading, isError } = useQuery({ queryKey: ['teachers'], queryFn: fetchTeachers });
+  const { data: teachers, isLoading, isError, refetch } = useQuery({ queryKey: queryKeys.teachers, queryFn: fetchTeachers });
 
   return (
     <div className="page-container">
@@ -17,7 +19,7 @@ const Teachers = () => {
           {[1,2,3,4,5,6,7,8].map(i => <div key={i} className="card skeleton" style={{ height: '240px' }} />)}
         </div>
       ) : isError ? (
-        <div style={{ color: 'var(--danger)' }}>Failed to load faculty.</div>
+        <ErrorState title="Failed to load faculty." onRetry={() => refetch()} />
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px' }}>
           {teachers?.map(teacher => (
